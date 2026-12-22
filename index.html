@@ -309,6 +309,7 @@ body.walking #spot{opacity:0;pointer-events:none}
 @media(max-width:760px){.igs{grid-template-columns:minmax(0,1fr);max-width:540px}}
 .xp p a{font-weight:700;color:var(--d);white-space:nowrap}
 .xp .xpl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.gbcopy{max-width:660px;margin:32px auto 0;background:var(--soft);border-radius:24px;padding:32px 34px 20px;text-align:left}.gbcopy p{line-height:1.65;margin-bottom:14px}.gbcopy p:first-child{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
 </style>
 </head>
 <body>
@@ -374,7 +375,7 @@ const P={
  aiessay:['AI and Society','Reflective essay',null,'','What are we freeing ourselves for?','WRIT 340: AI & Society','Writer','Reflection and essay','My final reflection for a class on AI and society, and the essay I revised with it.','What are we freeing ourselves for?'],
  airbnb:['Airbnb spec ads','Copy and design','airbnb','center','Home by noon.','Spec work','Strategy, copywriting and graphic design','Creative brief and two ads','I wrote the brief and designed two ads for Cultural Stay, a new Airbnb idea.'],
  bpr:['Slant’d','Social copy','ig-3','center 34%','Slant’d','Slant’d','Brand marketing and copy intern','Instagram carousels and stories','I wrote the carousel text and the captions, selected the photos, tagged the right people, and scheduled the posts on Instagram.'],
- leno:['Jay Leno’s Garage Auction','Copy and design','leno-cover','center','The bidding closes today.','Feminist Majority Foundation','Writer and graphic designer','Instagram stories, email and Givebutter','I wrote and designed a six story countdown for a silent auction: a private tour of Jay Leno’s garage, supporting the Campaign for Afghan Women and Girls. I also wrote the email marketing copy and the auction description on Givebutter.','3 more days until bidding closes.'],
+ leno:['Jay Leno’s Garage Auction','Campaign and copy','leno-cover','center','I led the campaign.','Feminist Majority Foundation','Campaign lead, writer and graphic designer','Givebutter page, email and social posts','I created the Givebutter page and wrote the description, the email marketing and the social posts for a silent auction: a private tour of Jay Leno’s garage, supporting the Campaign for Afghan Women and Girls.','3 more days until bidding closes.'],
  gala:['Gala Media Kit','Press writing','gala','center 45%','Fill the room.','Feminist Majority Foundation','Development Intern','Media kit','I wrote the press release, pitches and media advisory for the 17th annual Global Women’s Rights Awards and Gala.'],
  annenberg:['Annenberg Media','Journalism','journalism','left top','Amplify the voices.','USC Annenberg Media','Co-Editor and journalist','Journalism','Original editorial stories on gender equality, social justice and feminism, in English and Chinese.'],
  twobirds:['Two Birds and Four Stars','Essay and zine','zine','center','The Story of Two Birds and Four Stars','Personal essay','Essay and layout','Mini zine','Essay and layout by Andy Yuan. Portraits by Amily Xia.'],
@@ -629,10 +630,14 @@ const BODY={
    +`<div class="igs">${igPost('DZXbPa8Eff5',1,'See the call for coaches on Instagram')}${igPost('DZhuf4zkb-Q',2,'See the 2025 cohort shoutouts on Instagram')}</div>`
    +`<div class="strip fade">${[1,2,3,4,5].map(n=>`<button data-zoom="img/bpr${n}.jpg" aria-label="Enlarge story ${n}"><img src="img/bpr${n}.jpg" alt="Blank Page Revival story ${n}"></button>`).join('')}</div>`
    +`<p class="fine">Each story pairs a participant’s own words with scenes from the program, then ends on one clear ask: submit a writer or coach application by the deadline.</p>`,
- leno:()=>`<div class="six">${['Launch','The woman behind the campaign','3 days left','2 days left','1 day left','Closes today'].map((t,i)=>`<button class="fade" data-zoom="img/leno${i+1}.jpg" aria-label="Enlarge story: ${t}"><img src="img/leno${i+1}.jpg" alt="Instagram story: ${t}" width="810" height="1440"></button>`).join('')}</div>`
+ leno:()=>`<div class="nums fade"><div><b data-to="8200" data-pre="$" data-suf="+">0</b><span style="max-width:none;text-wrap:balance">raised by the silent auction I led</span></div></div>`
+   +sec('My part','What I did.')
+   +`<div class="acts">${[['Page','Givebutter page','I created it and wrote the auction description.'],['Email','Email marketing','I wrote the copy.'],['Social','Social posts','I wrote them, like the countdown below.']].map(([k,h,t])=>`<div><small>${k}</small><b>${h}</b><p>${t}</p></div>`).join('')}</div>`
+   +sec('The description I wrote','On Givebutter.')
+   +`<div class="gbcopy"><p>Step inside one of the most celebrated private collections in the world. Bid to win an exclusive tour led by a member of Jay Leno’s own team of automotive experts, and bring a guest along for the ultimate experience.</p><p>Set in Burbank, CA, Jay’s extraordinary collection spans vintage classics and exotic rarities, each with a story worth telling. Your guide will walk you through the history and passion behind the vehicles on display, all within the very space where Jay’s Garage comes to life on screen.</p><p>This is a truly rare chance to go beyond the screen and experience the collection in person.</p></div>`
    +`<div style="text-align:center"><a class="btn xl" href="https://givebutter.com/c/fmfjayleno/auction/register" target="_blank" rel="noopener">See the auction on Givebutter ↗</a></div>`
-   +`<div class="nums fade"><div><b data-to="8200" data-pre="$" data-suf="+">0</b><span style="max-width:none;text-wrap:balance">raised by the silent auction I led</span></div></div>`
-   +sec('The structure','Announce, explain, then count it down.',paras(['One story to open, one to say why it matters, and four that turn up the urgency one day at a time.'])),
+   +sec('Social posts','Announce, explain, then count it down.',paras(['One story to open, one to say why it matters, and four that turn up the urgency one day at a time. I wrote and designed this one.']))
+   +`<div class="six" style="margin-top:36px">${['Launch','The woman behind the campaign','3 days left','2 days left','1 day left','Closes today'].map((t,i)=>`<button class="fade" data-zoom="img/leno${i+1}.jpg" aria-label="Enlarge story: ${t}"><img src="img/leno${i+1}.jpg" alt="Instagram story: ${t}" width="810" height="1440"></button>`).join('')}</div>`,
  gala:()=>`${hero('gala','The gala stage')}
    <div class="nums fade">${[[300,'gala attendees','+'],[250,'registration goal'],[5,'pieces in the media kit']].map(([n,t,f=''])=>`<div><b data-to="${n}" data-suf="${f}">0</b><span>${t}</span></div>`).join('')}</div>`
    +sec('The brief','Fill the room for the foundation’s awards gala.',paras(['The Feminist Majority Foundation is one of the nation’s oldest and largest feminist groups. Its annual gala honors leaders in reproductive rights and gender justice.']))
