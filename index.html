@@ -300,9 +300,10 @@ body.walking #spot{opacity:0;pointer-events:none}
 @media(max-width:640px){#spot{bottom:78px}.gmini{width:72px;height:56px}#spot b{font-size:14px}}
 .qgrid{margin-top:44px;text-align:left}.qgrid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.qgrid.two{max-width:820px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .rlines{list-style:none;max-width:640px;margin:30px auto 0;padding:0}.rlines li{background:var(--soft);border-radius:18px;padding:18px 22px;margin-top:10px;font-weight:600}
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px;margin:40px auto 0}
-.posts a{display:block;background:var(--c);border-radius:24px;padding:30px 10px 22px}.posts b{display:block;font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--d)}.posts span{display:block;margin-top:14px;font-weight:600;font-size:14px}
-@media(max-width:640px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.igs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:40px auto 0;align-items:start}
+.igbox blockquote{margin:0;background:var(--c);border-radius:24px;padding:56px 20px;text-align:center;font-weight:600}
+.igbox iframe{min-width:0!important;width:100%!important;margin:0!important}
+@media(max-width:760px){.igs{grid-template-columns:minmax(0,1fr);max-width:540px}}
 </style>
 </head>
 <body>
@@ -367,7 +368,7 @@ const P={
  pilot:['The Xu','Comedy pilot',null,'','One joke at a time.','My own project','Writer','TV pilot','A fiercely loyal immigrant daughter starts performing her family’s darkest secrets onstage, one joke at a time, and has to decide how much truth is worth a laugh.','One joke at a time.'],
  aiessay:['AI and Society','Reflective essay',null,'','What are we freeing ourselves for?','WRIT 340: AI & Society','Writer','Reflection and essay','My final reflection for a class on AI and society, and the essay I revised with it.','What are we freeing ourselves for?'],
  airbnb:['Airbnb spec ads','Copy and design','airbnb','center','Home by noon.','Spec work','Strategy, copywriting and graphic design','Creative brief and two ads','I wrote the brief and designed two ads for Cultural Stay, a new Airbnb idea.'],
- bpr:['Slant’d','Social copy','bpr','center','Slant’d','Slant’d','Brand marketing and copy intern','Instagram carousels and stories','Caption writing, carousel copy and photo selection for Slant’d’s Instagram.'],
+ bpr:['Slant’d','Social copy','bpr','center','Slant’d','Slant’d','Brand marketing and copy intern','Instagram carousels and stories','I wrote the carousel text and the captions, selected the photos, tagged the right people, and scheduled the posts on Instagram.'],
  leno:['Jay Leno’s Garage Auction','Copy and design','leno-cover','center','The bidding closes today.','Feminist Majority Foundation','Writer and graphic designer','Instagram stories','I wrote and designed a six story countdown for a silent auction: a private tour of Jay Leno’s garage, supporting the Campaign for Afghan Women and Girls.','3 more days until bidding closes.'],
  gala:['Gala Media Kit','Press writing','gala','center 45%','Fill the room.','Feminist Majority Foundation','Development Intern','Media kit','I wrote the press release, pitches and media advisory for the 17th annual Global Women’s Rights Awards and Gala.'],
  annenberg:['Annenberg Stories','Journalism','journalism','left top','Amplify the voices.','USC Annenberg Media','Co-Editor and journalist','Journalism','Original editorial stories on gender equality, social justice and feminism, in English and Chinese.'],
@@ -565,7 +566,7 @@ function about(){return `<div class="wrap" style="--d:#c2493e;--c:#fbd3cf"><div 
   <div><span><b>BerlinRosen</b><small>Communications intern, Social Impact</small></span><p>Media relations and targeted pitching, plus client memos, briefing documents and talking points.</p></div>
   <div><span><b>USC Center for Public Relations</b><small>Event producer</small></span><p>Produced the Center’s speaker series, including a PR+ Storytelling event I hosted with former White House Press Secretary Robert Gibbs.</p></div>
   <div><span><b>USC Annenberg Media</b><small>Co-Editor and multimedia journalist</small></span><p>Leading a team of 9 journalists from pitch to publication, and reporting on gender equality, social justice and feminism.</p></div>
-  <div><span><b>Slant’d</b><small>Brand marketing and copy intern</small></span><p>Caption writing and carousel copy, including Blank Page Revival.</p></div>
+  <div><span><b>Slant’d</b><small>Brand marketing and copy intern</small></span><p>Captions, carousel copy and scheduling, including Blank Page Revival.</p></div>
   <div><span><b>Feminist Majority Foundation</b><small>Development intern</small></span><p>Media relations, donor communications and event coordination.</p></div>
   <div><span><b>Intrefied</b><small>Marketing strategist</small></span><p>Positioning and campaigns for an emerging art collective that won 50+ members, plus a public event with 100+ attendees.</p></div>
   <div><span><b>Annenberg Inclusion Initiative</b><small>Student researcher</small></span><p>Representation research across film and entertainment.</p></div></div></section>
@@ -574,6 +575,9 @@ function about(){return `<div class="wrap" style="--d:#c2493e;--c:#fbd3cf"><div 
  <a class="next fade" href="#work"><span><small>Enough about me</small><b>See the work</b></span><i>→</i></a></div>`}
 
 const sec=(eyebrow,title,inner='')=>`<section class="sec fade">${eyebrow?`<p class="eyebrow">${eyebrow}</p>`:''}${title?`<h2>${title}</h2>`:''}${inner}</section>`;
+// Instagram's own embed. The plain link stays if their script cannot load.
+const igPost=(c,t)=>`<div class="igbox"><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/${c}/" data-instgrm-version="14"><a href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">${t} ↗</a></blockquote></div>`;
+function igLoad(){if(window.instgrm)return window.instgrm.Embeds.process();if($('#igjs'))return;const s=document.createElement('script');s.id='igjs';s.async=true;s.src='https://www.instagram.com/embed.js';s.onerror=()=>s.remove();document.body.appendChild(s)}
 const paras=a=>a.map(t=>`<p class="body">${md(t)}</p>`).join('');
 const hero=(src,alt,contain)=>`<div class="big grow" style="margin-top:0${contain?';aspect-ratio:auto':''}"><img src="img/${src}.jpg" alt="${alt}"></div>`;
 const skills=a=>`<div class="pills">${a.map(s=>`<span>${s}</span>`).join('')}</div>`;
@@ -585,10 +589,11 @@ const BODY={
    +sec('The brief behind them','Meet the culture.',paras(['Rivals like Vrbo are winning families who want vacation homes. Airbnb needs a campaign that shows what sets it apart, and reaches US travelers 18 to 45 who want to live well and meet the culture of where they go.','**The idea:** Cultural Stay blends Stays and Experiences, so the culture comes with the room.']))
    +`<div class="acts">${[['Who','Parents and solo travelers','Parents get a local host who teaches their kids something. Solo travelers get a way to connect.'],['Do','Ask, share, book','Get people talking about the new offer and making their own posts about it.'],['Feel','Why couldn’t that be me?','Lead with curiosity and a little FOMO, with real travelers in real moments.'],['Where','Instagram and TikTok','YouTube follows with longer stories on how the feature came to be.'],['Must','Real and respectful','Cultural sensitivity, researched traditions, real hosts, clean and nostalgic visuals.'],['Never','Attack competitors','The offer has to stand on its own.']].map(([k,h,t])=>`<div><small>${k}</small><b>${h}</b><p>${t}</p></div>`).join('')}</div>`
    +`<p class="fine">Spec work for an advertising class. Not made for or with Airbnb.</p>`,
- bpr:()=>sec('Instagram','The posts.',paras(['I wrote the carousel text and the captions, and selected the photos.'])+`<div class="posts">${['DZXbPa8Eff5','DZhuf4zkb-Q','DbYSH9akbMq','Dba24pHEUNF','DbdbfYMjdW9','DbpHn4RN1CE'].map((c,i)=>`<a href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener" aria-label="Open Slant’d post ${i+1} on Instagram"><b>${i+1}</b><span>Read on Instagram ↗</span></a>`).join('')}</div>`)
-   +sec('Campaign','Blank Page Revival.',paras(['Stories calling writers and coaches to apply to Slant’d’s third annual Blank Page Revival.']))
+ bpr:()=>sec('Campaign','Blank Page Revival.',paras(['Stories calling writers and coaches to apply to Slant’d’s third annual Blank Page Revival.','Each story pairs a participant’s own words with scenes from the program, then ends on one clear ask: submit a writer or coach application by the deadline.']))
+   +`<div class="igs">${igPost('DZXbPa8Eff5','See the call for coaches on Instagram')}${igPost('DZhuf4zkb-Q','See the 2025 cohort shoutouts on Instagram')}</div>`
    +`<div class="strip fade">${[1,2,3,4,5].map(n=>`<button data-zoom="img/bpr${n}.jpg" aria-label="Enlarge story ${n}"><img src="img/bpr${n}.jpg" alt="Blank Page Revival story ${n}"></button>`).join('')}</div>`
-   +sec('The idea','Let past writers and coaches do the talking.',paras(['Each story pairs a participant’s own words with scenes from the program, then ends on one clear ask: submit a writer or coach application by the deadline.'])),
+   +sec('Instagram','More posts.')
+   +`<div class="igs">${igPost('DbYSH9akbMq','See the Soup Dumplings Don’t Eat Cheese post on Instagram')}${['Dba24pHEUNF','DbdbfYMjdW9','DbpHn4RN1CE'].map(c=>igPost(c,'See this post on Instagram')).join('')}</div>`,
  leno:()=>`<div class="six">${['Launch','The woman behind the campaign','3 days left','2 days left','1 day left','Closes today'].map((t,i)=>`<button class="fade" data-zoom="img/leno${i+1}.jpg" aria-label="Enlarge story: ${t}"><img src="img/leno${i+1}.jpg" alt="Instagram story: ${t}" width="810" height="1440"></button>`).join('')}</div>`
    +`<div class="nums fade"><div><b data-to="8200" data-pre="$" data-suf="+">0</b><span style="max-width:none;text-wrap:balance">raised by the silent auction I led</span></div></div>`
    +sec('The structure','Announce, explain, then count it down.',paras(['One story to open, one to say why it matters, and four that turn up the urgency one day at a time.'])),
@@ -734,7 +739,7 @@ function render(h){
  $$('nav a[href^="#"]:not(.logo)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
  view.scrollTop=prev.startsWith('p-')&&mem[h]?mem[h]:0;
  if(h==='hall'){$('#wallq').textContent=visitor?`Where to, ${visitor.who}?`:'Pick a door.';if(D[prev])H.come(prev);else H.start()}
- else{if(prev==='hall'&&D[h])fadeWash();else wash('#fff',0);if(view===home&&prev)home.firstElementChild.classList.add('played');observe(view);scrolled()}
+ else{if(prev==='hall'&&D[h])fadeWash();else wash('#fff',0);if(view===home&&prev)home.firstElementChild.classList.add('played');observe(view);scrolled();if(view===page&&$('.instagram-media',page))igLoad()}
  watch();
 }
 function go(h){if(h===cur)return;try{history.pushState({h},'','#'+h)}catch{}render(h)}
