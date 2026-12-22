@@ -222,6 +222,11 @@ body.walking #wallq,body.walking .sign{opacity:0;pointer-events:none}
 #corner:hover{transform:translateY(-3px)}
 #corner .emo{font-size:22px}#corner b{display:block;font-size:13.5px}#corner small{display:block;font-size:12px;color:var(--grey)}
 #corner[hidden]{display:none}
+#sound{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;min-height:44px;background:#fff;border:1px solid #e5e5ea;border-radius:99px;padding:8px 16px 8px 14px;box-shadow:0 8px 24px #00000024;font-size:13.5px;font-weight:600;transition:opacity .3s}
+#sound i{font-style:normal;font-size:20px;line-height:1}
+#sound.playing{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+#sound[hidden]{display:none}
+body.walking #sound{opacity:0;pointer-events:none}
 #zoom{position:fixed;inset:0;z-index:70;background:rgba(20,20,22,.92);display:none;overflow:auto;padding:24px;cursor:zoom-out}
 #zoom.on{display:flex}#zoom img{margin:auto;max-width:min(1100px,100%);height:auto}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:#fff;font-size:14px;font-weight:500;padding:11px 19px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
@@ -256,6 +261,11 @@ body.gate #home .hero{min-height:100vh;min-height:100dvh;padding:40px 24px}
 @media(max-width:700px){.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.six button{border-radius:14px}}
 .me{max-width:720px;margin:24px auto 0;text-align:center}
 .me img{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;border-radius:28px}
+.me .shot{position:relative;max-width:660px;margin:0 auto}
+.me .shot i{position:absolute;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 8px 22px #0000002e;font-style:normal;font-size:34px;line-height:1}
+.me .shot i:nth-of-type(1){left:-26px;top:12%;transform:rotate(-12deg)}.me .shot i:nth-of-type(2){right:-20px;top:-20px;transform:rotate(10deg)}
+.me .shot i:nth-of-type(3){left:-12px;bottom:-22px;transform:rotate(8deg)}.me .shot i:nth-of-type(4){right:-28px;bottom:14%;transform:rotate(-9deg)}
+@media(max-width:700px){.me .shot i{width:46px;height:46px;font-size:23px}.me .shot i:nth-of-type(1){left:-8px}.me .shot i:nth-of-type(2){right:-6px;top:-14px}.me .shot i:nth-of-type(3){left:-4px;bottom:-16px}.me .shot i:nth-of-type(4){right:-8px}}
 .me h1{margin-top:28px;font-size:clamp(40px,4.4vw,60px);font-weight:700;letter-spacing:-.052em;line-height:1.03}
 .me .iam{margin-top:12px;font-size:clamp(18px,1.8vw,22px);line-height:1.4;font-weight:600}
 .me .bio{max-width:600px;margin:16px auto 0;font-size:clamp(17px,1.45vw,19px);line-height:1.55;color:var(--grey)}.me .bio p+p{margin-top:12px}
@@ -330,6 +340,7 @@ body.walking #spot{opacity:0;pointer-events:none}
  <button class="enter"><span></span><span>→</span></button>
 </div></div>
 <button id="corner" hidden></button>
+<button id="sound" type="button" hidden><i aria-hidden="true">♪</i><span>Play sound</span></button>
 <div id="zoom"><img alt=""></div>
 <div id="toast"></div>
 
@@ -342,7 +353,7 @@ const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<
 
 const D={
  copy:{name:'Copy & Editorial',face:'writing',em:'✍️',c:'#fbd3cf',door:'#f58e84',d:'#c2493e',groups:[['Short copy',['airbnb','bpr','leno']],['Press & Media Kits',['gala','lalaland']],['Editorial and essays',['aiessay','annenberg','twobirds','twentyone','movies']]]},
- strategy:{name:'Strategy & Campaigns',face:'strategy',em:'🎯',c:'#f7f0cf',door:'#ecdc93',d:'#8a6d0b',groups:[['',['tincan','culture','netflix','graze','inclusion','abnb','puravida']]]},
+ strategy:{name:'Strategy & Campaigns',face:'strategy',em:'🎯',c:'#f7f0cf',door:'#ecdc93',d:'#8a6d0b',groups:[['',['abnb','tincan','culture','netflix','graze','inclusion','puravida']]]},
  products:{name:'Products & Experiments',face:'studio',em:'🧪',c:'#d9e9ee',door:'#a5c8d1',d:'#2f6b7c',groups:[['',['podcast','google','pilot']]]},
  clock:{name:'Off the Clock',face:'about',em:'📸',c:'#dfe4c6',door:'#a3b262',d:'#5f6d22',groups:[['',['kenya','seaside','pottery']]]}
 };
@@ -557,7 +568,7 @@ home.innerHTML=`
  <a class="big grow" href="#p-tincan"><img src="img/tc-ooh.jpg" alt="Tin Can billboard reading Hop on a call"></a>
  <p class="cap fade"><b>Tin Can: Fun without Fear.</b> I art directed it and made the print, billboard and TV ads.</p>
  <div class="stat fade"><div class="n"><span data-from="1" data-to="9">1</span>×</div><p>Hollywood showed pregnancy nine times more often than abortion.</p><small>Research I helped code at the USC Annenberg Inclusion Initiative.</small></div>
- <div class="row fade">${['culture','netflix','graze','inclusion'].map(i=>card(i)).join('')}</div><a class="more fade" href="#strategy">All strategy and campaigns →</a></section>
+ <div class="row fade">${['abnb','culture','netflix','graze','inclusion'].map(i=>card(i)).join('')}</div><a class="more fade" href="#strategy">All strategy and campaigns →</a></section>
 <section id="s-products">${kicker('products')}<a class="big grow" href="#p-podcast"><img src="img/podcast.jpg" alt="Prompting the Universe podcast art"></a><p class="cap fade"><b>Prompting the Universe.</b> A podcast on AI and spirituality. Episode on its way.</p><a class="more fade" href="#products">All products and experiments →</a></section>
 <section id="s-clock">${kicker('clock')}<div class="duo">${['kenya','seaside','pottery'].map(i=>`<a class="fade" href="#p-${i}"><img class="par" src="img/${i==='pottery'?'pot-tile':i}.jpg" alt="${P[i][0]}"><span>${P[i][0]}</span></a>`).join('')}</div></section>
 <section class="bye"><h2 class="fade">Come say hello.</h2><div class="chips fade"><a class="chip" id="mail2" href="mailto:kallyyua@usc.edu"><span class="emo">✉️</span>Email me</a><a class="chip" href="https://www.linkedin.com/in/kallyyuan/" target="_blank" rel="noopener"><span class="emo">🤝</span>LinkedIn</a></div></section>`;
@@ -576,7 +587,7 @@ function all(){const top=['annenberg','aiessay','twobirds','twentyone','movies']
  <div class="filters"><button aria-pressed="true" data-f="all">Everything</button>${KEYS.map(k=>`<button aria-pressed="false" data-f="${k}">${D[k].name}</button>`).join('')}</div>
  <div class="grid">${list.map((i,n)=>`<div class="enterin" data-d="${deptOf(i)}" style="animation-delay:${n*45}ms">${card(i)}</div>`).join('')}</div></div>`}
 function about(){return `<div class="wrap" style="--d:#c2493e;--c:#fbd3cf"><div class="top">${backLink('home','Front page')}<a href="#work">All work →</a></div>
- <header class="me"><img class="enterin" src="img/about.jpg" alt="Andy holding a magazine in a bookshop" width="1600" height="1061"><div class="enterin"><h1>Hi, I’m Andy.</h1><p class="iam">A Chinese American strategist, writer, and planner.</p><div class="bio"><p>I ask a lot of questions and grew up with the nickname “Curious George.” Now, at 22, my mother still calls me that and I can’t even correct her because I am still very, very curious.</p>
+ <header class="me"><div class="shot enterin"><img src="img/about.jpg" alt="Andy holding a magazine in a bookshop" width="1600" height="1061">${['✍️','🎯','🏺','🎙️'].map(e=>`<i aria-hidden="true">${e}</i>`).join('')}</div><div class="enterin"><h1>Hi, I’m Andy.</h1><p class="iam">A Chinese American strategist, writer, and planner.</p><div class="bio"><p>I ask a lot of questions and grew up with the nickname “Curious George.” Now, at 22, my mother still calls me that and I can’t even correct her because I am still very, very curious.</p>
 <p>Writing, pottery, photography, event planning, food. Less a list of hobbies, more one ginormous test of my time management skill and one constant question: “How on earth do I keep up?”</p>
 <p>Hoping to connect with people who share that same curiosity.</p></div></div></header>
  <div class="facts fade"><div><small>Studying</small><b>Public Relations and Advertising, USC</b></div><div><small>Minor</small><b>Gender Studies</b></div><div><small>Based in</small><b>Los Angeles</b></div><div><small>Writes in</small><b>English and Chinese</b></div></div>
@@ -750,12 +761,27 @@ function scrolled(){const v=curView,vh=innerHeight;if(!v||v.id==='hall')return;
 
 /* ---------- moving around ---------- */
 let cur='',curView=null;const mem={};
+/* elevator music and a welcome, only after the visitor asks for it */
+const snd=$('#sound');let ac=null,loud=false;
+function soundShow(){snd.hidden=!(loud||cur==='hall');snd.classList.toggle('playing',loud);snd.lastElementChild.textContent=loud?'Mute':'Play sound'}
+async function soundStart(ctx){
+ const[music,hello]=await Promise.all(['audio/music.mp3','audio/welcome.mp3'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ctx.decodeAudioData(b,ok,no)))));
+ const t=ctx.currentTime+.05,at=t+2.8,g=ctx.createGain(),m=ctx.createBufferSource(),v=ctx.createBufferSource();
+ /* music.mp3 is one 32 beat loop with half a second of itself on each side, so it repeats without a gap */
+ m.buffer=music;m.loop=true;m.loopStart=.25;m.loopEnd=.25+32*60/112;m.connect(g);g.connect(ctx.destination);
+ /* the music dips for the welcome and stays low */
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.4);g.gain.setValueAtTime(1,at-.7);g.gain.linearRampToValueAtTime(.3,at);
+ v.buffer=hello;v.connect(ctx.destination);m.start(t,.25);v.start(at);
+}
+snd.onclick=()=>{loud=!loud;soundShow();
+ try{if(!ac){const c=ac=new(window.AudioContext||window.webkitAudioContext)();soundStart(c).catch(()=>{c.close();ac=null;loud=false;soundShow()})}loud?ac.resume():ac.suspend()}catch{loud=false;soundShow()}};
+document.addEventListener('visibilitychange',()=>{if(ac&&loud)document.hidden?ac.suspend():ac.resume()});
 function render(h){
  const valid=h==='home'||h==='hall'||h==='work'||h==='about'||h==='report'||D[h]||(h.startsWith('p-')&&P[h.slice(2)]);if(!valid)h='home';
  // No role yet: only the question and the project someone was linked to are open.
  if(!visitor&&h!=='home'&&!(h===landing&&(h.startsWith('p-')||h==='report'))){want=h;h='home';try{history.replaceState({h},'','#home')}catch{}}
  if(h===cur)return;const prev=cur;if(prev&&curView&&!prev.startsWith('p-'))mem[prev]=curView.scrollTop;
- cur=h;H.stop();$('#veil').classList.remove('on');$('#zoom').classList.remove('on');$('#toast').classList.remove('on');
+ cur=h;soundShow();H.stop();$('#veil').classList.remove('on');$('#zoom').classList.remove('on');$('#toast').classList.remove('on');
  if(prev&&!prev.startsWith('p-')&&prev!=='hall')cameFrom=prev;
  const view=h==='home'?home:h==='hall'?$('#hall'):page;
  document.body.classList.toggle('gate',!visitor&&view===home);
