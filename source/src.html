@@ -254,6 +254,7 @@ body.gate #home .hero{min-height:100vh;min-height:100dvh;padding:40px 24px}
 .jump button:hover{background:var(--soft)}
 .group{scroll-margin-top:128px}
 @media(max-width:700px){.jump{width:100%;border-radius:22px;align-items:stretch}.jump button{flex:1 1 auto;white-space:normal;line-height:1.25;padding:8px 7px;font-size:12.5px}}
+@media(max-width:400px){nav{gap:8px;padding:0 10px}nav a{white-space:nowrap}}
 @media(max-width:360px){nav{gap:8px;padding:0 10px;font-size:13px}nav a{white-space:nowrap}nav .logo{font-size:16px}nav .pill{padding:5px 8px}}
 .pots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:860px;margin:36px auto 0}.pots button{padding:0;border-radius:22px;overflow:hidden;cursor:zoom-in}.pots img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .7s var(--ease)}.pots button:hover img{transform:scale(1.03)}
 .fired>.sec{margin-top:0}
@@ -311,7 +312,7 @@ body.walking #spot{opacity:0;pointer-events:none}
 <div id="progress"></div>
 <nav>
  <a class="logo" href="#home"><span class="long">Andy &amp; Co.</span><span class="short">A&amp;Co.</span></a>
- <a href="#hall">Hallway</a><a href="#work">All work</a><a href="#about">About</a>
+ <a href="#hall">Hallway</a><a href="#work">All work</a><a href="#about">About Me</a>
  <a class="pill" id="mail" href="mailto:kallyyua@usc.edu" aria-label="Email"><span class="long">Email</span><span class="short emo">✉️</span></a>
  <a class="pill" href="https://www.linkedin.com/in/kallyyuan/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="long">LinkedIn ↗</span><span class="short">in</span></a>
 </nav>
@@ -727,7 +728,7 @@ const BODY={
 const pots=l=>`<div class="pots">${l.map(([n,a])=>`<button class="fade" data-zoom="img/pot-${n}.jpg" aria-label="Enlarge: ${a}"><img src="img/pot-${n}.jpg" alt="${a}"></button>`).join('')}</div>`;
 const gallery=(l,name)=>`<div class="gal">${[1,2,3,4,5,6].map(n=>`<button class="fade" data-zoom="img/${l}${n}.jpg" aria-label="Enlarge photo ${n}"><img src="img/${l}${n}.jpg" alt="${name} photo ${n}"></button>`).join('')}</div>`;
 function project(id){const p=P[id],k=deptOf(id),d=D[k],nx=ORDER[(ORDER.indexOf(id)+1)%ORDER.length];
- const back=cameFrom==='about'?['about','About']:cameFrom==='report'?['report','Q4 report']:cameFrom==='work'?['work','All work']:cameFrom==='home'?['home','Front page']:[k,d.name];
+ const back=cameFrom==='about'?['about','About Me']:cameFrom==='report'?['report','Q4 report']:cameFrom==='work'?['work','All work']:cameFrom==='home'?['home','Front page']:[k,d.name];
  const words=p[4].split(' ').map((w,i)=>`<span style="animation-delay:${i*55}ms">${w}</span>`).join(' ');
  return `<div class="wrap" style="--c:${d.c};--d:${d.d}"><div class="top">${backLink(...back)}<a href="#p-${nx}">Next →</a></div>
  <header class="phero"><p class="eyebrow"><span class="emo">${d.em}</span> ${p[0]}</p><h1 class="${p[4].length>30?'long':''}">${words}</h1><p class="sub">${p[8]}</p></header>
